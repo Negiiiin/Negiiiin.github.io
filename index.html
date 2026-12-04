@@ -161,7 +161,7 @@
 
     .pub p { margin-top: 6px; }
 
-    .authors { font-size: 0.875rem; line-height: 1.55; color: #333; }
+    .authors { font-size: 0.85rem; line-height: 1.55; color: #6b6b6b; }
     .authors strong { color: var(--text); }
 
     .venue { font-size: 0.95rem; color: var(--text); }
@@ -180,7 +180,7 @@
     .highlights .sep { color: #9a9a9a; }
     .highlights .nw { white-space: nowrap; }
 
-    .summary { color: var(--muted); font-size: 0.94rem; }
+    .pub .summary { color: #2f4a66; font-size: 0.98rem; line-height: 1.55; margin-top: 10px; }
 
     .pub .links { margin-top: 8px; font-size: 0.94rem; }
 
@@ -295,12 +295,23 @@
 
         <div class="pubs">
           <article class="pub">
-            <img class="pub-fig" src="images/openmedreason.gif" width="960" height="600" alt="Animation: an AI is asked a question about a CT scan, explains in three checked steps what it sees, knows and concludes, and bars show its score for each step rising after training with OpenMedReason.">
+            <img class="pub-fig" src="images/eegvideor1.gif" width="960" height="600" alt="Animation: brain-wave recordings are turned into frames of a video; asked whether there is a seizure in the recording, a video AI answers and highlights the stretch of the recording that supports its answer; bars then show how often it gives the right answer while pointing to the right moment: 16.4% before training, 58.8% for the best earlier method, 67.3% for EEG-Video-R1.">
+            <div>
+              <h3>EEG-Video-R1: Do Spatio-Temporal Grounding and Reasoning in Video-LLMs Transfer to Brain Signals?</h3>
+              <p class="venue"><strong>Preprint 2026</strong></p>
+              <p class="authors"><strong>Negin Baghbanzadeh</strong>, Pritam Sarkar, Anis Yazidi, Ali Ramezani-Kebrya, Leonid Sigal, Ali Etemad, Elham Dolatabadi</p>
+              <ul class="links">
+                <li><a href="https://arxiv.org/abs/2611.38342" target="_blank" rel="noopener">arXiv</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pub">
+            <img class="pub-fig" src="images/openmedreason.gif" width="960" height="600" loading="lazy" alt="Animation: an AI is asked a question about a CT scan, explains in three checked steps what it sees, knows and concludes, and bars show its score for each step rising after training with OpenMedReason.">
             <div>
               <h3>OpenMedReason: Scientific Reasoning Supervision for Medical Vision–Language Models</h3>
-              <p class="venue"><strong>NeurIPS 2026</strong><span class="meta"> · First author</span></p>
+              <p class="venue"><strong>NeurIPS 2026</strong></p>
               <p class="authors"><strong>Negin Baghbanzadeh</strong>, Pritam Sarkar, Michael Colacci, Abeer Badawi, Adibvafa Fallahpour, Arash Afkanpour, Leonid Sigal, Ali Etemad, Elham Dolatabadi</p>
-              <p class="summary">A dataset and benchmark that teach medical vision-language models to reason step by step, with reasoning grounded in published scientific articles.</p>
               <ul class="links">
                 <li><a href="https://negiiiin.github.io/openmedreason-page" target="_blank" rel="noopener">Page</a></li>
                 <li><a href="https://arxiv.org/abs/2606.12169" target="_blank" rel="noopener">arXiv</a></li>
@@ -316,7 +327,6 @@
               <h3>Fine-Grained Benchmark Generation for Comprehensive Evaluation of Foundation Models</h3>
               <p class="venue"><strong>NeurIPS 2026</strong></p>
               <p class="authors">Mohammed Saidul Islam, <strong>Negin Baghbanzadeh</strong>, Farnaz Kohankhaki, Afshin Cheraghi, Ali Kore, Shayaan Mehdi, Elham Dolatabadi, Arash Afkanpour</p>
-              <p class="summary">FLAME generates fresh benchmark problems from textbooks, with every solution verified, so models are scored skill by skill instead of by one number.</p>
               <ul class="links">
                 <li><a href="https://arxiv.org/abs/2605.18824" target="_blank" rel="noopener">arXiv</a></li>
                 <li><a href="https://github.com/VectorInstitute/FLAME" target="_blank" rel="noopener">Code</a></li>
@@ -331,7 +341,6 @@
               <h3>Towards Understanding and Measuring Cognitive Atrophy in LLM Behaviour</h3>
               <p class="venue"><strong>NeurIPS 2026</strong></p>
               <p class="authors">Abeer Badawi, Moyosoreoluwa Olatosi, <strong>Negin Baghbanzadeh</strong>, Laleh Seyyed-Kalantari, Frank Rudzicz, R. Shayna Rosenbaum, Sara Pishdadian, Elham Dolatabadi</p>
-              <p class="summary">A clinician-annotated benchmark that measures whether LLM replies in mental-health conversations support users' own reflection and coping or encourage dependence.</p>
               <ul class="links">
                 <li><a href="https://abeerbadawi.github.io/cognitive-atrophy-benchmark/" target="_blank" rel="noopener">Page</a></li>
                 <li><a href="https://arxiv.org/abs/2606.18129" target="_blank" rel="noopener">arXiv</a></li>
@@ -345,9 +354,8 @@
             <img class="pub-fig" src="images/openpmc18m.gif" width="960" height="600" loading="lazy" alt="Animation: a chest X-ray and CT figure on a paper page is split into four separate image cards, each with its own caption, which shrink into a grid as a counter climbs to 18,000,000.">
             <div>
               <h3>Open-PMC-18M: A High-Fidelity Large Scale Medical Dataset for Multimodal Representation Learning</h3>
-              <p class="venue"><strong>MICCAI 2026</strong><span class="meta"> · First author</span></p>
+              <p class="venue"><strong>MICCAI 2026</strong></p>
               <p class="authors"><strong>Negin Baghbanzadeh</strong>, Mohammed Saidul Islam, Sajad Ashkezari, Elham Dolatabadi, Arash Afkanpour</p>
-              <p class="summary">18 million biomedical image–text pairs, built by splitting compound paper figures into subfigures and adding context from the article to each caption.</p>
               <ul class="links">
                 <li><a href="https://negiiiin.github.io/open-pmc-page/" target="_blank" rel="noopener">Page</a></li>
                 <li><a href="https://arxiv.org/abs/2506.02738" target="_blank" rel="noopener">arXiv</a></li>
@@ -361,9 +369,8 @@
             <img class="pub-fig" src="images/openpmc.gif" width="960" height="600" loading="lazy" alt="Animation: a big messy pile of 15 million image-text pairs next to a small neat stack of 2.2 million; a brain-scan figure is split and matched to its captions; two nearly equal bars show 0.168 and 0.170.">
             <div>
               <h3>Advancing Medical Representation Learning Through High-Quality Data</h3>
-              <p class="venue"><strong>MICCAI 2025</strong> <strong class="oral">Oral</strong><span class="meta"> · First author</span></p>
+              <p class="venue"><strong>MICCAI 2025</strong> <strong class="oral">Oral</strong></p>
               <p class="authors"><strong>Negin Baghbanzadeh</strong>, Adibvafa Fallahpour, Yasaman Parhizkar, Franklin Ogidi, Shuvendu Roy, Sajad Ashkezari, Vahid Reza Khazaie, Michael Colacci, Ali Etemad, Arash Afkanpour, Elham Dolatabadi</p>
-              <p class="summary">Shows that carefully curated image–text pairs can matter more than sheer dataset size when pretraining medical vision-language models.</p>
               <ul class="links">
                 <li><a href="https://negiiiin.github.io/open-pmc-page/" target="_blank" rel="noopener">Page</a></li>
                 <li><a href="https://arxiv.org/abs/2503.14377" target="_blank" rel="noopener">arXiv</a></li>
