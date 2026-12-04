@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Negin Baghbanzadeh</title>
+  <meta name="description" content="Negin Baghbanzadeh is a PhD student at York University and the Vector Institute, working on reasoning in multimodal language models.">
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #555;
+      --faint: #767676;
+      --link: #1a6bd0;
+      --rule: #e6e6e6;
+      --fig-bg: #f7f7f7;
+      --venue: #a3361f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 2px; }
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 40px;
+    }
+
+    /* ---------- Intro ---------- */
+
+    .site-header h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .tagline {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 1rem;
+      text-wrap: balance;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--fig-bg);
+    }
+
+    .bio p + p { margin-top: 14px; }
+
+    .bio a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      text-decoration-color: rgba(26, 107, 208, 0.35);
+    }
+    .bio a:hover { text-decoration-color: currentColor; }
+
+    /* Slash-separated link rows (intro and publications) */
+    .links {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      row-gap: 2px;
+    }
+    /* Separator trails each item, so a wrapped line never starts with "/" */
+    .links li:not(:last-child)::after {
+      content: "/";
+      color: #b3b3b3;
+      padding: 0 0.3em;
+    }
+
+    .intro .links { margin-top: 16px; font-size: 0.92rem; }
+    .email {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 48px 0 40px;
+    }
+
+    /* ---------- Sections ---------- */
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 28px;
+    }
+
+    /* ---------- Publications ---------- */
+
+    .pubs {
+      display: grid;
+      row-gap: 44px;
+    }
+
+    .pub {
+      display: grid;
+      grid-template-columns: 46% 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pub-fig {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: var(--fig-bg);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+
+    .pub h3 {
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .pub p { margin-top: 6px; }
+
+    .authors { font-size: 0.875rem; line-height: 1.55; color: #333; }
+    .authors strong { color: var(--text); }
+
+    .venue { font-size: 0.95rem; color: var(--text); }
+    .venue .meta { white-space: nowrap; }
+    .venue strong { font-weight: 700; color: var(--venue); letter-spacing: 0.01em; }
+    .venue .track, .venue .meta { color: var(--muted); }
+    .venue .oral { color: var(--link); }
+
+    /* Venue summary line under the Publications heading */
+    .highlights {
+      font-size: 1.12rem;
+      line-height: 1.5;
+      margin: -12px 0 36px;
+    }
+    .highlights strong { font-weight: 700; color: var(--venue); }
+    .highlights .sep { color: #9a9a9a; }
+    .highlights .nw { white-space: nowrap; }
+
+    .summary { color: var(--muted); font-size: 0.94rem; }
+
+    .pub .links { margin-top: 8px; font-size: 0.94rem; }
+
+    /* ---------- Awards and Service ---------- */
+
+    .awards { margin-top: 44px; }
+    .awards h2 { margin-bottom: 14px; }
+
+    .awards ul { list-style: none; padding: 0; }
+
+    .awards li {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 5px 0;
+    }
+
+    .awards .year {
+      color: var(--faint);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- Footer ---------- */
+
+    .site-footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      color: var(--faint);
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Narrow tablets: keep two columns, give the bio room ---------- */
+
+    @media (max-width: 860px) {
+      .intro { grid-template-columns: 220px 1fr; gap: 32px; }
+      .pub { gap: 28px; }
+    }
+
+    /* ---------- Phones ---------- */
+
+    @media (max-width: 700px) {
+      body { font-size: 16px; }
+
+      .page { padding: 32px 20px 28px; }
+
+      .site-header h1 { font-size: 1.75rem; }
+
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 24px;
+      }
+
+      .photo { width: 200px; }
+
+      hr { margin: 36px 0 32px; }
+
+      h2 { margin-bottom: 20px; }
+
+      .pubs { row-gap: 40px; }
+
+      .pub {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .awards { margin-top: 48px; }
+
+      .highlights { margin: -8px 0 28px; font-size: 1.02rem; }
+      .highlights > span + span + span { margin-top: 4px; }
+      .highlights > span:not(.sep) { display: block; }
+      .highlights .sep { display: none; }
+
+      .awards li { display: block; padding: 6px 0; }
+      .awards .year { display: block; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Negin Baghbanzadeh</h1>
+    </header>
+
+    <main>
+      <section class="intro" aria-label="About">
+        <div class="intro-side">
+          <img class="photo" src="images/negin.jpg" width="900" height="900" alt="Portrait of Negin Baghbanzadeh outdoors on campus">
+          <ul class="links">
+            <li><a href="mailto:neginbaghbanzadeh@gmail.com">Email</a></li>
+            <li><a href="files/Negin_Baghbanzadeh_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+            <li><a href="https://scholar.google.com/citations?user=5gOFl4gAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+            <li><a href="https://github.com/Negiiiin" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/negin-baghbanzadeh-040546197/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <div class="bio">
+          <p>I am a PhD student in Computer Science at York University and the Vector Institute in Toronto. I am interested in reasoning in multimodal large language models, how to make their reasoning more reliable and robust, and how to evaluate it correctly.</p>
+          <p>I interned at the <a href="https://vectorinstitute.ai/" target="_blank" rel="noopener">Vector Institute</a> as an Applied Machine Learning Intern (2025–2026), and I will be joining <a href="https://rbcborealis.com/" target="_blank" rel="noopener">RBC Borealis</a> in January 2027.</p>
+          <p>Before my PhD, I completed my M.Sc. in Computer Science at York University and my B.Sc. in Computer Engineering at the University of Tehran.</p>
+        </div>
+      </section>
+
+      <hr>
+
+      <section aria-labelledby="pubs-heading">
+        <h2 id="pubs-heading">Publications</h2>
+        <p class="highlights"><span><strong>3 papers at NeurIPS 2026</strong> <span class="nw">(1 first-author)</span></span><span class="sep" aria-hidden="true"> · </span><span><strong>2 papers at MICCAI</strong> <span class="nw">(both first-author, 1 oral)</span></span></p>
+
+        <div class="pubs">
+          <article class="pub">
+            <img class="pub-fig" src="images/openmedreason.gif" width="960" height="600" alt="Animation: an AI is asked a question about a CT scan, explains in three checked steps what it sees, knows and concludes, and bars show its score for each step rising after training with OpenMedReason.">
+            <div>
+              <h3>OpenMedReason: Scientific Reasoning Supervision for Medical Vision–Language Models</h3>
+              <p class="venue"><strong>NeurIPS 2026</strong><span class="meta"> · First author</span></p>
+              <p class="authors"><strong>Negin Baghbanzadeh</strong>, Pritam Sarkar, Michael Colacci, Abeer Badawi, Adibvafa Fallahpour, Arash Afkanpour, Leonid Sigal, Ali Etemad, Elham Dolatabadi</p>
+              <p class="summary">A dataset and benchmark that teach medical vision-language models to reason step by step, with reasoning grounded in published scientific articles.</p>
+              <ul class="links">
+                <li><a href="https://negiiiin.github.io/openmedreason-page" target="_blank" rel="noopener">Page</a></li>
+                <li><a href="https://arxiv.org/abs/2606.12169" target="_blank" rel="noopener">arXiv</a></li>
+                <li><a href="https://github.com/Negiiiin/OpenMedReason" target="_blank" rel="noopener">Code</a></li>
+                <li><a href="https://huggingface.co/datasets/neginb/OpenMedReason" target="_blank" rel="noopener">Data</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pub">
+            <img class="pub-fig" src="images/flame.gif" width="960" height="600" loading="lazy" alt="Animation: a textbook turns into question cards, a magnifier checks and repairs each card, then bars show one AI model&#39;s uneven accuracy across machine-learning topics.">
+            <div>
+              <h3>Fine-Grained Benchmark Generation for Comprehensive Evaluation of Foundation Models</h3>
+              <p class="venue"><strong>NeurIPS 2026</strong></p>
+              <p class="authors">Mohammed Saidul Islam, <strong>Negin Baghbanzadeh</strong>, Farnaz Kohankhaki, Afshin Cheraghi, Ali Kore, Shayaan Mehdi, Elham Dolatabadi, Arash Afkanpour</p>
+              <p class="summary">FLAME generates fresh benchmark problems from textbooks, with every solution verified, so models are scored skill by skill instead of by one number.</p>
+              <ul class="links">
+                <li><a href="https://arxiv.org/abs/2605.18824" target="_blank" rel="noopener">arXiv</a></li>
+                <li><a href="https://github.com/VectorInstitute/FLAME" target="_blank" rel="noopener">Code</a></li>
+                <li><a href="https://huggingface.co/datasets/vector-institute/FLAME" target="_blank" rel="noopener">Data</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pub">
+            <img class="pub-fig" src="images/atrophy.gif" width="960" height="600" loading="lazy" alt="Animation: a user asks a chatbot for support, parts of the reply are highlighted and labelled by clinicians, then counters show 1,576 conversations, 5 chatbots and 6 clinical reviewers.">
+            <div>
+              <h3>Towards Understanding and Measuring Cognitive Atrophy in LLM Behaviour</h3>
+              <p class="venue"><strong>NeurIPS 2026</strong></p>
+              <p class="authors">Abeer Badawi, Moyosoreoluwa Olatosi, <strong>Negin Baghbanzadeh</strong>, Laleh Seyyed-Kalantari, Frank Rudzicz, R. Shayna Rosenbaum, Sara Pishdadian, Elham Dolatabadi</p>
+              <p class="summary">A clinician-annotated benchmark that measures whether LLM replies in mental-health conversations support users' own reflection and coping or encourage dependence.</p>
+              <ul class="links">
+                <li><a href="https://abeerbadawi.github.io/cognitive-atrophy-benchmark/" target="_blank" rel="noopener">Page</a></li>
+                <li><a href="https://arxiv.org/abs/2606.18129" target="_blank" rel="noopener">arXiv</a></li>
+                <li><a href="https://github.com/abeerbadawi/cognitive-atrophy-benchmark" target="_blank" rel="noopener">Code</a></li>
+                <li><a href="https://huggingface.co/datasets/abadawi/Cognitive_Atrophy_Benchmark" target="_blank" rel="noopener">Data</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pub">
+            <img class="pub-fig" src="images/openpmc18m.gif" width="960" height="600" loading="lazy" alt="Animation: a chest X-ray and CT figure on a paper page is split into four separate image cards, each with its own caption, which shrink into a grid as a counter climbs to 18,000,000.">
+            <div>
+              <h3>Open-PMC-18M: A High-Fidelity Large Scale Medical Dataset for Multimodal Representation Learning</h3>
+              <p class="venue"><strong>MICCAI 2026</strong><span class="meta"> · First author</span></p>
+              <p class="authors"><strong>Negin Baghbanzadeh</strong>, Mohammed Saidul Islam, Sajad Ashkezari, Elham Dolatabadi, Arash Afkanpour</p>
+              <p class="summary">18 million biomedical image–text pairs, built by splitting compound paper figures into subfigures and adding context from the article to each caption.</p>
+              <ul class="links">
+                <li><a href="https://negiiiin.github.io/open-pmc-page/" target="_blank" rel="noopener">Page</a></li>
+                <li><a href="https://arxiv.org/abs/2506.02738" target="_blank" rel="noopener">arXiv</a></li>
+                <li><a href="https://github.com/VectorInstitute/pmc-data-extraction" target="_blank" rel="noopener">Code</a></li>
+                <li><a href="https://huggingface.co/datasets/vector-institute/open-pmc-18m" target="_blank" rel="noopener">Data</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pub">
+            <img class="pub-fig" src="images/openpmc.gif" width="960" height="600" loading="lazy" alt="Animation: a big messy pile of 15 million image-text pairs next to a small neat stack of 2.2 million; a brain-scan figure is split and matched to its captions; two nearly equal bars show 0.168 and 0.170.">
+            <div>
+              <h3>Advancing Medical Representation Learning Through High-Quality Data</h3>
+              <p class="venue"><strong>MICCAI 2025</strong> <strong class="oral">Oral</strong><span class="meta"> · First author</span></p>
+              <p class="authors"><strong>Negin Baghbanzadeh</strong>, Adibvafa Fallahpour, Yasaman Parhizkar, Franklin Ogidi, Shuvendu Roy, Sajad Ashkezari, Vahid Reza Khazaie, Michael Colacci, Ali Etemad, Arash Afkanpour, Elham Dolatabadi</p>
+              <p class="summary">Shows that carefully curated image–text pairs can matter more than sheer dataset size when pretraining medical vision-language models.</p>
+              <ul class="links">
+                <li><a href="https://negiiiin.github.io/open-pmc-page/" target="_blank" rel="noopener">Page</a></li>
+                <li><a href="https://arxiv.org/abs/2503.14377" target="_blank" rel="noopener">arXiv</a></li>
+                <li><a href="https://huggingface.co/datasets/vector-institute/open-pmc" target="_blank" rel="noopener">Data</a></li>
+                <li><a href="https://www.youtube.com/watch?v=6XNclnlT90I" target="_blank" rel="noopener">Talk</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="awards" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Awards</h2>
+        <ul>
+          <li><span>RBC Borealis Fellowship</span> <span class="year">2026</span></li>
+          <li><span>Connected Minds PhD Scholarship, York University</span> <span class="year">2025</span></li>
+        </ul>
+      </section>
+
+      <section class="awards" aria-labelledby="talks-heading">
+        <h2 id="talks-heading">Talks</h2>
+        <ul>
+          <li><span>Oral presentation, MICCAI 2025, Daejeon, South Korea: &ldquo;Advancing Medical Representation Learning Through High-Quality Data&rdquo; (<a href="https://www.youtube.com/watch?v=6XNclnlT90I" target="_blank" rel="noopener">video</a>)</span> <span class="year">2025</span></li>
+        </ul>
+      </section>
+
+      <section class="awards" aria-labelledby="service-heading">
+        <h2 id="service-heading">Service</h2>
+        <ul>
+          <li><span>Reviewer, ICLR</span> <span class="year">2027</span></li>
+          <li><span>Reviewer, MICCAI</span> <span class="year">2026</span></li>
+          <li><span>Teaching Assistant, York University (EECS 1015, EECS 1516)</span> <span class="year">2024–present</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Negin Baghbanzadeh</p>
+    </footer>
+  </div>
+</body>
+</html>
